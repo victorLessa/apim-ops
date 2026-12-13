@@ -3,7 +3,7 @@ apimServiceName: "apim-plataforma-des"
 backends:
   - name: af-apim-des
     properties:
-      url: HTTPS://ola.com
+      url: https://ola.com
   - name: azure-foundry
     properties:
       url: "{#[BACKEND_AZURE_FOUNDRY_URL]#}"
