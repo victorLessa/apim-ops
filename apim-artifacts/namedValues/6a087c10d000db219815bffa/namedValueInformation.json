@@ -6,6 +6,6 @@
     "displayName": "Logger-Credentials--6a087c10d000db219815bffb",
     "tags": null,
     "secret": true,
-    "value": "*** REDACTED ***"
+    "value": "<YOUR_LOGGER_CREDENTIALS>"
   }
 }

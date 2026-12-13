@@ -1,7 +1,0 @@
-{
-  "properties": {
-    "displayName": "FoundryToken",
-    "secret": true,
-    "tags": []
-  }
-}
