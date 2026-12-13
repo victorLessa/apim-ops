@@ -1,0 +1,17 @@
+apimServiceName: "apim-plataforma-des"
+
+backends:
+  - name: af-apim-des
+    properties:
+      url: HTTPS://ola.com
+  - name: azure-foundry
+    properties:
+      url: "${BACKEND_AZURE_FOUNDRY_URL}"
+  - name: google-openai
+    properties:
+      url: "${BACKEND_GOOGLE_OPENAI_URL}"
+
+loggers:
+  - name: af-apim
+    properties:
+      resourceId: "/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP_NAME}/providers/microsoft.insights/components/${APPLICATION_INSIGHTS_COMPONENT_NAME}"

@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - apimartifacts/**
+      - apim-artifacts/**
       - configuration/**
   workflow_dispatch:
     inputs:
@@ -57,11 +57,15 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           AZURE_RESOURCE_GROUP_NAME: ${{ vars.AZURE_RESOURCE_GROUP_NAME }}
           API_MANAGEMENT_SERVICE_NAME: ${{ vars.API_MANAGEMENT_SERVICE_NAME }}
-          BACKEND_PEDIDOS_URL: ${{ vars.BACKEND_PEDIDOS_URL }}
+          BACKEND_AF_APIM_APP_NAME: ${{ vars.BACKEND_AF_APIM_APP_NAME }}
+          BACKEND_AF_APIM_URL: ${{ vars.BACKEND_AF_APIM_URL }}
+          BACKEND_AZURE_FOUNDRY_URL: ${{ vars.BACKEND_AZURE_FOUNDRY_URL }}
+          BACKEND_GOOGLE_OPENAI_URL: ${{ vars.BACKEND_GOOGLE_OPENAI_URL }}
+          APPLICATION_INSIGHTS_COMPONENT_NAME: ${{ vars.APPLICATION_INSIGHTS_COMPONENT_NAME }}
         run: |
           set -euo pipefail
           # Falha cedo se faltar uma variável obrigatória do Environment.
-          for variable in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_RESOURCE_GROUP_NAME API_MANAGEMENT_SERVICE_NAME BACKEND_PEDIDOS_URL; do
+          for variable in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_RESOURCE_GROUP_NAME API_MANAGEMENT_SERVICE_NAME BACKEND_AF_APIM_APP_NAME BACKEND_AF_APIM_URL BACKEND_AZURE_FOUNDRY_URL BACKEND_GOOGLE_OPENAI_URL APPLICATION_INSIGHTS_COMPONENT_NAME; do
             if [[ -z "${!variable:-}" ]]; then
               echo "::error::A variável $variable é obrigatória no Environment des."
               exit 1
@@ -72,8 +76,19 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y gettext-base
           fi
-          # Renderiza somente os placeholders declarados no template.
-          envsubst '${API_MANAGEMENT_SERVICE_NAME} ${BACKEND_PEDIDOS_URL}' < configuration/configuration.template.yaml > configuration.des.yaml
+          export API_MANAGEMENT_GATEWAY_BASE_URL="https://${API_MANAGEMENT_SERVICE_NAME}.azure-api.net"
+          envsubst '${API_MANAGEMENT_SERVICE_NAME} ${AZURE_SUBSCRIPTION_ID} ${AZURE_RESOURCE_GROUP_NAME} ${BACKEND_AF_APIM_APP_NAME} ${BACKEND_AF_APIM_URL} ${BACKEND_AZURE_FOUNDRY_URL} ${BACKEND_GOOGLE_OPENAI_URL} ${APPLICATION_INSIGHTS_COMPONENT_NAME}' \
+            < configuration/configuration.des.yaml > "$RUNNER_TEMP/configuration.des.yaml"
+          mkdir -p "$RUNNER_TEMP/apim-artifacts"
+          cp -a apim-artifacts/. "$RUNNER_TEMP/apim-artifacts/"
+          while IFS= read -r -d '' specification; do
+            envsubst '${API_MANAGEMENT_GATEWAY_BASE_URL}' < "$specification" > "$specification.tmp"
+            mv "$specification.tmp" "$specification"
+          done < <(find "$RUNNER_TEMP/apim-artifacts/apis" -type f -name 'specification.yaml' -print0)
+          if grep -R -nE '\$\{[A-Z_][A-Z0-9_]*\}' "$RUNNER_TEMP/configuration.des.yaml" "$RUNNER_TEMP/apim-artifacts/apis"; then
+            echo "::error::Há placeholders de ambiente não resolvidos na configuração DES."
+            exit 1
+          fi
 
       - name: Baixar Publisher APIOps v7.0.4
         run: |
@@ -92,8 +107,8 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           AZURE_RESOURCE_GROUP_NAME: ${{ vars.AZURE_RESOURCE_GROUP_NAME }}
           API_MANAGEMENT_SERVICE_NAME: ${{ vars.API_MANAGEMENT_SERVICE_NAME }}
-          API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ github.workspace }}/apimartifacts
-          CONFIGURATION_YAML_PATH: ${{ github.workspace }}/configuration.des.yaml
+          API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ runner.temp }}/apim-artifacts
+          CONFIGURATION_YAML_PATH: ${{ runner.temp }}/configuration.des.yaml
           PUBLISH_COMMIT_ID: ${{ (github.event_name == 'push' || github.event.inputs.mode == 'incremental') && github.sha || '' }}
         run: |
           set -euo pipefail
@@ -131,11 +146,15 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           AZURE_RESOURCE_GROUP_NAME: ${{ vars.AZURE_RESOURCE_GROUP_NAME }}
           API_MANAGEMENT_SERVICE_NAME: ${{ vars.API_MANAGEMENT_SERVICE_NAME }}
-          BACKEND_PEDIDOS_URL: ${{ vars.BACKEND_PEDIDOS_URL }}
+          BACKEND_AF_APIM_APP_NAME: ${{ vars.BACKEND_AF_APIM_APP_NAME }}
+          BACKEND_AF_APIM_URL: ${{ vars.BACKEND_AF_APIM_URL }}
+          BACKEND_AZURE_FOUNDRY_URL: ${{ vars.BACKEND_AZURE_FOUNDRY_URL }}
+          BACKEND_GOOGLE_OPENAI_URL: ${{ vars.BACKEND_GOOGLE_OPENAI_URL }}
+          APPLICATION_INSIGHTS_COMPONENT_NAME: ${{ vars.APPLICATION_INSIGHTS_COMPONENT_NAME }}
         run: |
           set -euo pipefail
           # Falha cedo se faltar uma variável obrigatória do Environment.
-          for variable in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_RESOURCE_GROUP_NAME API_MANAGEMENT_SERVICE_NAME BACKEND_PEDIDOS_URL; do
+          for variable in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_RESOURCE_GROUP_NAME API_MANAGEMENT_SERVICE_NAME BACKEND_AF_APIM_APP_NAME BACKEND_AF_APIM_URL BACKEND_AZURE_FOUNDRY_URL BACKEND_GOOGLE_OPENAI_URL APPLICATION_INSIGHTS_COMPONENT_NAME; do
             if [[ -z "${!variable:-}" ]]; then
               echo "::error::A variável $variable é obrigatória no Environment prd."
               exit 1
@@ -146,8 +165,19 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y gettext-base
           fi
-          # Renderiza somente os placeholders declarados no template.
-          envsubst '${API_MANAGEMENT_SERVICE_NAME} ${BACKEND_PEDIDOS_URL}' < configuration/configuration.template.yaml > configuration.prd.yaml
+          export API_MANAGEMENT_GATEWAY_BASE_URL="https://${API_MANAGEMENT_SERVICE_NAME}.azure-api.net"
+          envsubst '${API_MANAGEMENT_SERVICE_NAME} ${AZURE_SUBSCRIPTION_ID} ${AZURE_RESOURCE_GROUP_NAME} ${BACKEND_AF_APIM_APP_NAME} ${BACKEND_AF_APIM_URL} ${BACKEND_AZURE_FOUNDRY_URL} ${BACKEND_GOOGLE_OPENAI_URL} ${APPLICATION_INSIGHTS_COMPONENT_NAME}' \
+            < configuration/configuration.prd.yaml > "$RUNNER_TEMP/configuration.prd.yaml"
+          mkdir -p "$RUNNER_TEMP/apim-artifacts"
+          cp -a apim-artifacts/. "$RUNNER_TEMP/apim-artifacts/"
+          while IFS= read -r -d '' specification; do
+            envsubst '${API_MANAGEMENT_GATEWAY_BASE_URL}' < "$specification" > "$specification.tmp"
+            mv "$specification.tmp" "$specification"
+          done < <(find "$RUNNER_TEMP/apim-artifacts/apis" -type f -name 'specification.yaml' -print0)
+          if grep -R -nE '\$\{[A-Z_][A-Z0-9_]*\}' "$RUNNER_TEMP/configuration.prd.yaml" "$RUNNER_TEMP/apim-artifacts/apis"; then
+            echo "::error::Há placeholders de ambiente não resolvidos na configuração PRD."
+            exit 1
+          fi
 
       - name: Baixar Publisher APIOps v7.0.4
         run: |
@@ -166,8 +196,8 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           AZURE_RESOURCE_GROUP_NAME: ${{ vars.AZURE_RESOURCE_GROUP_NAME }}
           API_MANAGEMENT_SERVICE_NAME: ${{ vars.API_MANAGEMENT_SERVICE_NAME }}
-          API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ github.workspace }}/apimartifacts
-          CONFIGURATION_YAML_PATH: ${{ github.workspace }}/configuration.prd.yaml
+          API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ runner.temp }}/apim-artifacts
+          CONFIGURATION_YAML_PATH: ${{ runner.temp }}/configuration.prd.yaml
           PUBLISH_COMMIT_ID: ${{ (github.event_name == 'push' || github.event.inputs.mode == 'incremental') && github.sha || '' }}
         run: |
           set -euo pipefail

@@ -71,6 +71,21 @@ jobs:
           echo "Extraindo artefatos do APIM $API_MANAGEMENT_SERVICE_NAME"
           "$RUNNER_TEMP/extractor/extractor"
 
+          python3 - "$API_MANAGEMENT_SERVICE_NAME" <<'PY'
+          from pathlib import Path
+          import sys
+
+          gateway_url = f"https://{sys.argv[1]}.azure-api.net"
+          gateway_placeholder = "${API_MANAGEMENT_GATEWAY_BASE_URL}"
+
+          for specification in Path("apim-artifacts/apis").glob("*/specification.yaml"):
+              content = specification.read_text(encoding="utf-8")
+              specification.write_text(
+                  content.replace(gateway_url, gateway_placeholder),
+                  encoding="utf-8",
+              )
+          PY
+
       - name: Confirmar artefatos extraidos
         run: |
           set -euo pipefail
