@@ -1,7 +1,7 @@
 name: Run APIM Publisher
 
 on:
-  push:
+  # push:
     # branches:
     #   - main
     # paths:
