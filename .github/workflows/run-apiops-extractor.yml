@@ -7,9 +7,9 @@ on:
         description: 'Choose which environment to extract from'
         required: true
         type: choice
-        default: dev
+        default: des
         options:
-          - dev
+          - des
           - prod
       CONFIGURATION_YAML_PATH:
         description: 'Choose whether to extract all APIs or use the extraction configuration file'
@@ -29,19 +29,19 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.ENVIRONMENT }}
     env:
-      APIM_RESOURCE_GROUP: ${{ (github.event.inputs.ENVIRONMENT == 'dev' && secrets.APIM_RESOURCE_GROUP_DEV) || (github.event.inputs.ENVIRONMENT == 'prod' && secrets.APIM_RESOURCE_GROUP_PROD) }}
-      APIM_SERVICE_NAME: ${{ (github.event.inputs.ENVIRONMENT == 'dev' && secrets.APIM_SERVICE_NAME_DEV) || (github.event.inputs.ENVIRONMENT == 'prod' && secrets.APIM_SERVICE_NAME_PROD) }}
+      APIM_RESOURCE_GROUP: ${{ (github.event.inputs.ENVIRONMENT == 'des' && secrets.APIM_RESOURCE_GROUP_DES) || (github.event.inputs.ENVIRONMENT == 'prod' && secrets.APIM_RESOURCE_GROUP_PROD) }}
+      APIM_SERVICE_NAME: ${{ (github.event.inputs.ENVIRONMENT == 'des' && secrets.APIM_SERVICE_NAME_DES) || (github.event.inputs.ENVIRONMENT == 'prod' && secrets.APIM_SERVICE_NAME_PROD) }}
     steps:
       - name: Validate required secrets
         run: |
           if [ -z "${{ env.APIM_RESOURCE_GROUP }}" ]; then
             echo "::error::APIM_RESOURCE_GROUP secret is not set for environment '${{ github.event.inputs.ENVIRONMENT }}'"
-            echo "Please configure APIM_RESOURCE_GROUP_${{ github.event.inputs.ENVIRONMENT == 'dev' && 'DEV' || 'PROD' }} secret in the ${{ github.event.inputs.ENVIRONMENT }} environment"
+            echo "Please configure APIM_RESOURCE_GROUP_${{ github.event.inputs.ENVIRONMENT == 'des' && 'DES' || 'PROD' }} secret in the ${{ github.event.inputs.ENVIRONMENT }} environment"
             exit 1
           fi
           if [ -z "${{ env.APIM_SERVICE_NAME }}" ]; then
             echo "::error::APIM_SERVICE_NAME secret is not set for environment '${{ github.event.inputs.ENVIRONMENT }}'"
-            echo "Please configure APIM_SERVICE_NAME_${{ github.event.inputs.ENVIRONMENT == 'dev' && 'DEV' || 'PROD' }} secret in the ${{ github.event.inputs.ENVIRONMENT }} environment"
+            echo "Please configure APIM_SERVICE_NAME_${{ github.event.inputs.ENVIRONMENT == 'des' && 'DES' || 'PROD' }} secret in the ${{ github.event.inputs.ENVIRONMENT }} environment"
             exit 1
           fi
           echo "✓ All required secrets are configured"
