@@ -2,11 +2,11 @@ name: Run APIM Publisher
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - './apim-artifacts/**'
-      - 'configuration.*.yaml'
+    # branches:
+    #   - main
+    # paths:
+    #   - './apim-artifacts/**'
+    #   - 'configuration.*.yaml'
   workflow_dispatch:
     inputs:
       COMMIT_ID_CHOICE:
@@ -70,7 +70,7 @@ jobs:
           echo "upper=$(echo "${TARGET_ENV}" | tr '[:lower:]' '[:upper:]')" >> "$GITHUB_OUTPUT"
 
       - name: Azure Login (Federated Credential)
-        uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
