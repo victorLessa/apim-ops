@@ -1,18 +1,35 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/apis/6afb9d4f5a408186b1677c1f",
+  "type": "Microsoft.ApiManagement/service/apis",
+  "name": "6afb9d4f5a408186b1677c1f",
   "properties": {
-    "path": "clone",
-    "apiRevision": "1",
-    "authenticationSettings": {},
-    "description": "",
     "displayName": "Plataforma AI (clone)",
-    "isCurrent": true,
+    "apiRevision": "1",
+    "description": "",
+    "subscriptionRequired": false,
+    "serviceUrl": null,
+    "backendId": null,
+    "path": "clone",
     "protocols": [
       "https"
     ],
+    "mcpProperties": null,
+    "a2aProperties": null,
+    "isAgent": false,
+    "agent": null,
+    "jsonRpcProperties": null,
+    "authenticationSettings": {
+      "oAuth2": null,
+      "openid": null,
+      "oAuth2AuthenticationSettings": [],
+      "openidAuthenticationSettings": []
+    },
     "subscriptionKeyParameterNames": {
       "header": "Ocp-Apim-Subscription-Key",
-      "query": "subscription-key"
+      "query": "subscription-key",
+      "bearer": null
     },
-    "subscriptionRequired": false
+    "isCurrent": true,
+    "effectivePath": null
   }
 }

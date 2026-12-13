@@ -4,7 +4,7 @@ info:
   description: Import from "af-apim-des" Function App
   version: '1.0'
 servers:
-  - url: "${API_MANAGEMENT_GATEWAY_BASE_URL}/af-apim-des"
+  - url: https://apim-plataforma-des.azure-api.net/af-apim-des
 paths:
   /MinhaHttpFunction:
     get:

@@ -1,4 +1,7 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/tags/chat-6a08a30958f589841a1f9096",
+  "type": "Microsoft.ApiManagement/service/tags",
+  "name": "chat-6a08a30958f589841a1f9096",
   "properties": {
     "displayName": "chat"
   }

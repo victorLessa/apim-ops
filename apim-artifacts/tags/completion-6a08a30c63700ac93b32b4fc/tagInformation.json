@@ -1,4 +1,7 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/tags/completion-6a08a30c63700ac93b32b4fc",
+  "type": "Microsoft.ApiManagement/service/tags",
+  "name": "completion-6a08a30c63700ac93b32b4fc",
   "properties": {
     "displayName": "completion"
   }

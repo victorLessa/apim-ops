@@ -1,0 +1,17 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/subscriptions/master",
+  "type": "Microsoft.ApiManagement/service/subscriptions",
+  "name": "master",
+  "properties": {
+    "scope": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/",
+    "displayName": "Built-in all-access subscription",
+    "state": "active",
+    "createdDate": "2026-05-16T14:13:55.19Z",
+    "startDate": null,
+    "expirationDate": null,
+    "endDate": null,
+    "notificationDate": null,
+    "stateComment": null,
+    "allowTracing": false
+  }
+}

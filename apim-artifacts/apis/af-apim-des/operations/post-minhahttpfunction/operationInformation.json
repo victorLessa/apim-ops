@@ -1,0 +1,22 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/apis/af-apim-des/operations/post-minhahttpfunction",
+  "type": "Microsoft.ApiManagement/service/apis/operations",
+  "name": "post-minhahttpfunction",
+  "properties": {
+    "displayName": "MinhaHttpFunction",
+    "method": "POST",
+    "urlTemplate": "/MinhaHttpFunction",
+    "templateParameters": [],
+    "description": null,
+    "responses": [
+      {
+        "statusCode": 200,
+        "description": "",
+        "representations": [],
+        "headers": []
+      }
+    ],
+    "policies": null,
+    "effectivePath": null
+  }
+}

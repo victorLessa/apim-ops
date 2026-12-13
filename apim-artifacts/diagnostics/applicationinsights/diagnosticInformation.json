@@ -1,36 +1,49 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/diagnostics/applicationinsights",
+  "type": "Microsoft.ApiManagement/service/diagnostics",
+  "name": "applicationinsights",
   "properties": {
-    "loggerId": "/loggers/af-apim",
     "alwaysLog": "allErrors",
-    "backend": {
-      "request": {
-        "dataMasking": {
-          "queryParams": [
-            {
-              "mode": "Hide",
-              "value": "*"
-            }
-          ]
-        }
-      }
+    "httpCorrelationProtocol": "Legacy",
+    "logClientIp": true,
+    "loggerId": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/loggers/af-apim",
+    "sampling": {
+      "samplingType": "fixed",
+      "percentage": 100
     },
     "frontend": {
       "request": {
+        "headers": null,
+        "body": null,
         "dataMasking": {
           "queryParams": [
             {
-              "mode": "Hide",
-              "value": "*"
+              "value": "*",
+              "mode": "Hide"
             }
           ]
         }
-      }
+      },
+      "response": null
     },
-    "httpCorrelationProtocol": "Legacy",
-    "logClientIp": true,
-    "sampling": {
-      "percentage": 100,
-      "samplingType": "fixed"
-    }
+    "backend": {
+      "request": {
+        "headers": null,
+        "body": null,
+        "dataMasking": {
+          "queryParams": [
+            {
+              "value": "*",
+              "mode": "Hide"
+            }
+          ]
+        }
+      },
+      "response": null
+    },
+    "largeLanguageModel": null,
+    "mcp": null,
+    "a2a": null,
+    "tags": null
   }
 }
