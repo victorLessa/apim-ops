@@ -31,6 +31,7 @@ jobs:
       - name: Login Azure por OIDC
         uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
         with:
+          client-secret: b314cebb-a75b-46a1-854a-6b4d04856da0
           client-id: 5572489a-3ccd-446f-ab45-cd5bae2ff409
           tenant-id: 4092a4d3-b375-42cb-beed-56ac49758f28
           subscription-id: f4423394-7d6f-41a9-aa0e-46952102a6c6
