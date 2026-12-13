@@ -1,0 +1,11 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/namedValues/6a087c10d000db219815bffa",
+  "type": "Microsoft.ApiManagement/service/namedValues",
+  "name": "6a087c10d000db219815bffa",
+  "properties": {
+    "displayName": "Logger-Credentials--6a087c10d000db219815bffb",
+    "tags": null,
+    "secret": true,
+    "value": "*** REDACTED ***"
+  }
+}

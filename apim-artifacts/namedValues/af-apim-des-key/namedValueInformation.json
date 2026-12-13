@@ -1,0 +1,15 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/namedValues/af-apim-des-key",
+  "type": "Microsoft.ApiManagement/service/namedValues",
+  "name": "af-apim-des-key",
+  "properties": {
+    "displayName": "af-apim-des-key",
+    "tags": [
+      "key",
+      "function",
+      "auto"
+    ],
+    "secret": true,
+    "value": "*** REDACTED ***"
+  }
+}

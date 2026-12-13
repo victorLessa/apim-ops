@@ -1,0 +1,47 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/apis/6afb9d4f5a408186b1677c1f/schemas/6b1ef8999251511064844b38",
+  "type": "Microsoft.ApiManagement/service/apis/schemas",
+  "name": "6b1ef8999251511064844b38",
+  "properties": {
+    "contentType": "application/vnd.oai.openapi.components+json",
+    "document": {
+      "components": {
+        "schemas": {
+          "Schema OpenAI Compatible": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "stream": {
+                "type": "boolean"
+              },
+              "messages": {
+                "type": "array",
+                "items": {
+                  "required": [
+                    "role",
+                    "content"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "ChatCompletionsPostRequest": {
+            "type": "string",
+            "x-apim-inline": true
+          }
+        }
+      }
+    }
+  }
+}

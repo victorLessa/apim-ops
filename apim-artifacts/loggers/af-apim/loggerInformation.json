@@ -1,10 +1,15 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/loggers/af-apim",
+  "type": "Microsoft.ApiManagement/service/loggers",
+  "name": "af-apim",
   "properties": {
     "loggerType": "applicationInsights",
+    "description": null,
     "credentials": {
       "instrumentationKey": "{{Logger-Credentials--6a087c10d000db219815bffb}}"
     },
     "isBuffered": true,
-    "resourceId": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/microsoft.insights/components/af-apim"
+    "resourceId": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/microsoft.insights/components/af-apim",
+    "maxMessageSizeInBytes": null
   }
 }
