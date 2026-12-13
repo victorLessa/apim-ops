@@ -1,12 +1,12 @@
 name: Run APIM Publisher
 
 on:
-  # push:
-    # branches:
-    #   - main
-    # paths:
-    #   - './apim-artifacts/**'
-    #   - 'configuration.*.yaml'
+  push:
+    branches:
+      - des
+    paths:
+      - './apim-artifacts/**'
+      - 'configuration.*.yaml'
   workflow_dispatch:
     inputs:
       COMMIT_ID_CHOICE:

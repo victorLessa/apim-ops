@@ -101,6 +101,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: des
 
       - name: Download artifacts
         uses: actions/download-artifact@v4
@@ -112,6 +114,7 @@ jobs:
         uses: peter-evans/create-pull-request@v6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          base: des
           commit-message: "chore: update APIM artifacts from extract"
           title: "APIM Extract - Update artifacts"
           body: >
