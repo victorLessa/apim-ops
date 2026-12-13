@@ -1,0 +1,15 @@
+{
+  "properties": {
+    "credentials": {
+      "header": {
+        "x-functions-key": [
+          "{{af-apim-des-key}}"
+        ]
+      }
+    },
+    "description": "af-apim-des",
+    "protocol": "http",
+    "resourceId": "https://management.azure.com/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.Web/sites/af-apim-des",
+    "url": "https://af-apim-des-aqfvfngza7dmbcgq.brazilsouth-01.azurewebsites.net/api"
+  }
+}

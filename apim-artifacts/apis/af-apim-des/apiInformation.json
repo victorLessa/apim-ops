@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "path": "af-apim-des",
+    "apiRevision": "1",
+    "authenticationSettings": {},
+    "description": "Import from \u0022af-apim-des\u0022 Function App",
+    "displayName": "af-apim-des",
+    "isCurrent": true,
+    "protocols": [
+      "https"
+    ],
+    "subscriptionKeyParameterNames": {
+      "header": "Ocp-Apim-Subscription-Key",
+      "query": "subscription-key"
+    },
+    "subscriptionRequired": true
+  }
+}

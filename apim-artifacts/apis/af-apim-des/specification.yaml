@@ -1,0 +1,34 @@
+openapi: 3.0.1
+info:
+  title: af-apim-des
+  description: Import from "af-apim-des" Function App
+  version: '1.0'
+servers:
+  - url: https://apim-plataforma-des.azure-api.net/af-apim-des
+paths:
+  /MinhaHttpFunction:
+    get:
+      summary: MinhaHttpFunction
+      operationId: get-minhahttpfunction
+      responses:
+        '200':
+          description: ''
+    post:
+      summary: MinhaHttpFunction
+      operationId: post-minhahttpfunction
+      responses:
+        '200':
+          description: ''
+components:
+  securitySchemes:
+    apiKeyHeader:
+      type: apiKey
+      name: Ocp-Apim-Subscription-Key
+      in: header
+    apiKeyQuery:
+      type: apiKey
+      name: subscription-key
+      in: query
+security:
+  - apiKeyHeader: [ ]
+  - apiKeyQuery: [ ]

@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "credentials": {
+      "header": {
+        "api-key": [
+          "{{foundry-token}}"
+        ]
+      },
+      "query": {}
+    },
+    "protocol": "http",
+    "tls": {
+      "validateCertificateChain": true,
+      "validateCertificateName": true
+    },
+    "type": "Single",
+    "url": "https://aiser-plataforma-des.openai.azure.com/openai/v1"
+  }
+}

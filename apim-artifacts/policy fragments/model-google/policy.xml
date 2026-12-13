@@ -1,0 +1,54 @@
+<!--
+    IMPORTANT:
+    - Policy fragment are included as-is whenever they are referenced.
+    - If using variables. Ensure they are setup before use.
+    - Copy and paste your code here or simply start coding
+-->
+<fragment>
+	<!-- 1. Salva o corpo como JObject -->
+	<set-variable name="body" value="@(context.Request.Body.As<JObject>(preserveContent: true))" />
+	<!-- 2. Extrai a string completa enviada no model -->
+	<set-variable name="model" value="@{
+        JObject body = (JObject)context.Variables["body"];
+        if (body == null || body["model"] == null) {
+            return string.Empty;
+        }
+        return body["model"].ToString();
+    }" />
+	<!-- 3. Descobre quem é o provider (o que vem antes da primeira barra) -->
+	<set-variable name="provider" value="@{
+        string fm = (string)context.Variables["model"];
+        return fm.Contains("/") ? fm.Split('/')[0].ToLower() : "azure";
+    }" />
+	<!-- 4. Lógica de reescrita do corpo da requisição -->
+	<set-body>@{
+        JObject body = (JObject)context.Variables["body"];
+        string provider = (string)context.Variables["provider"];
+        string fullModel = (string)context.Variables["model"];
+
+        // Só aplica a regra se existir um corpo e o provedor for google
+        string[] parts = fullModel.Split('/');
+        
+        if (body != null && !string.IsNullOrEmpty(fullModel) && provider == "google")
+        {
+            
+            // Ex: "google/gemini-1.5-flash" (2 partes). Fica: "google/gemini-1.5-flash"
+            if (parts.Length == 2)
+            {
+                body["model"] = fullModel;
+            }
+            // Ex: "google/vision/gemini-1.5-pro" (3 partes). Fica: "vision/gemini-1.5-pro"
+            else if (parts.Length == 3)
+            {
+                body["model"] = parts[1] + "/" + parts[2];
+            }
+        } else {
+
+            body["model"] = parts[1];
+        
+        }
+        
+        // Retorna o corpo atualizado como string (ou o original caso seja nulo)
+        return body != null ? body.ToString() : context.Request.Body.As<string>(preserveContent: true);
+    }</set-body>
+</fragment>

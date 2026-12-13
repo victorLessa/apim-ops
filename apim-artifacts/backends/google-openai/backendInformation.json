@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "credentials": {
+      "header": {
+        "Authorization": [
+          "{{gemini-api-key}}"
+        ]
+      },
+      "query": {}
+    },
+    "description": "Backend Google OpenAI",
+    "protocol": "http",
+    "tls": {
+      "validateCertificateChain": true,
+      "validateCertificateName": true
+    },
+    "type": "Single",
+    "url": "https://aiplatform.googleapis.com/v1/projects/silken-tenure-417812/locations/global/endpoints/openapi"
+  }
+}

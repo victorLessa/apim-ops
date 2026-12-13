@@ -1,0 +1,11 @@
+{
+  "properties": {
+    "displayName": "af-apim-des-key",
+    "secret": true,
+    "tags": [
+      "key",
+      "function",
+      "auto"
+    ]
+  }
+}

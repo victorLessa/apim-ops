@@ -1,0 +1,9 @@
+{
+  "properties": {
+    "displayName": "token-gemini",
+    "secret": true,
+    "tags": [
+      "GEMINI-API-KEY"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+<!--
+    - Policies are applied in the order they appear.
+    - Position <base/> inside a section to inherit policies from the outer scope.
+    - Comments within policies are not preserved.
+-->
+<!-- Add policies as children to the <inbound>, <outbound>, <backend>, and <on-error> elements -->
+<policies>
+	<!-- Throttle, authorize, validate, cache, or transform the requests -->
+	<inbound>
+		<base />
+		<set-header name="Accept-Encoding" exists-action="override">
+			<value>identity</value>
+		</set-header>
+		<!-- Roteamento -->
+		<include-fragment fragment-id="model-google" />
+		<choose>
+			<when condition="@((string)context.Variables["provider"] == "google")">
+				<set-backend-service backend-id="google-openai" />
+				<rewrite-uri template="/chat/completions" />
+			</when>
+			<when condition="@((string)context.Variables["provider"] == "azure")">
+				<!-- <set-backend-service backend-id="aiser-des" />-->
+				<set-backend-service backend-id="azure-foundry" />
+				<rewrite-uri template="/chat/completions" />
+			</when>
+			<otherwise>
+				<!-- <set-backend-service backend-id="groq_llm" /> -->
+				<set-backend-service backend-id="google-openai" />
+				<rewrite-uri template="/chat/completions" />
+			</otherwise>
+		</choose>
+		<!-- funciona apenas com modelos azure openAI -->
+		<llm-emit-token-metric>
+			<dimension name="API ID" />
+			<dimension name="Client IP address" value="@(context.Request.IpAddress)" />
+			<dimension name="Gateway ID" />
+			<dimension name="Location" />
+			<dimension name="Operation ID" />
+			<dimension name="Product ID" />
+			<dimension name="Subscription ID" />
+			<dimension name="User ID" />
+		</llm-emit-token-metric>
+	</inbound>
+	<!-- Control if and how the requests are forwarded to services  -->
+	<backend>
+		<forward-request buffer-response="false" fail-on-error-status-code="true" />
+	</backend>
+	<!-- Customize the responses -->
+	<outbound>
+		<base />
+		<choose>
+			<when condition="@{
+                return context.Response.Headers
+                    .GetValueOrDefault("Content-Type", "")
+                    .Contains("text/event-stream") == false;
+            }">
+				<set-variable name="responseBody" value="@{
+                    return context.Response.Body.As<string>(preserveContent: true);
+                }" />
+				<choose>
+					<when condition="@(!string.IsNullOrEmpty((string)context.Variables["responseBody"]) && ((string)context.Variables["responseBody"]).Trim().StartsWith("{"))">
+						<set-variable name="usageJObject" value="@{
+                            return JObject.Parse((string)context.Variables["responseBody"]);
+                        }" />
+						<set-variable name="totalTokens" value="@{
+                            JObject usageObj = (JObject)context.Variables["usageJObject"];
+
+                            return usageObj["usage"] != null &&
+                                usageObj["usage"]["total_tokens"] != null
+                                ? usageObj["usage"]["total_tokens"].ToString()
+                                : "0";
+                        }" />
+						<set-variable name="modelUsed" value="@{
+                            JObject usageObj = (JObject)context.Variables["usageJObject"];
+
+                            return usageObj["model"] != null
+                                ? usageObj["model"].ToString()
+                                : "unknown";
+                        }" />
+						<trace source="LLMGovernance" severity="information">
+							<message>Consumo de LLM Detectado</message>
+							<metadata name="SubscriptionId" value="@{
+                                return context.Subscription != null
+                                    ? context.Subscription.Id
+                                    : "anonymous";
+                            }" />
+							<metadata name="Model" value="@((string)context.Variables["modelUsed"])" />
+							<metadata name="TotalTokens" value="@((string)context.Variables["totalTokens"])" />
+							<metadata name="AppID" value="@(context.Subscription?.Id ?? "anonymous")" />
+						</trace>
+					</when>
+				</choose>
+			</when>
+			<otherwise>
+				<trace source="LLMGovernance" severity="information">
+					<message>Stream de LLM Iniciado</message>
+					<metadata name="Provider" value="@(context.Request.Headers.GetValueOrDefault("x-provider", "not-specified"))" />
+					<metadata name="Mode" value="Streaming" />
+				</trace>
+			</otherwise>
+		</choose>
+	</outbound>
+	<!-- Handle exceptions and customize error responses  -->
+	<on-error>
+		<base />
+	</on-error>
+</policies>
