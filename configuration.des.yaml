@@ -6,10 +6,10 @@ backends:
       url: HTTPS://ola.com
   - name: azure-foundry
     properties:
-      url: "${BACKEND_AZURE_FOUNDRY_URL}"
+      url: "[${BACKEND_AZURE_FOUNDRY_URL}]"
   - name: google-openai
     properties:
-      url: "${BACKEND_GOOGLE_OPENAI_URL}"
+      url: "[${BACKEND_GOOGLE_OPENAI_URL}]"
 
 loggers:
   - name: af-apim
