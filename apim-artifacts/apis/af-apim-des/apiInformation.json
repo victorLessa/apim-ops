@@ -1,18 +1,35 @@
 {
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/apis/af-apim-des",
+  "type": "Microsoft.ApiManagement/service/apis",
+  "name": "af-apim-des",
   "properties": {
-    "path": "af-apim-des",
-    "apiRevision": "1",
-    "authenticationSettings": {},
-    "description": "Import from \u0022af-apim-des\u0022 Function App",
     "displayName": "af-apim-des",
-    "isCurrent": true,
+    "apiRevision": "1",
+    "description": "Import from \"af-apim-des\" Function App",
+    "subscriptionRequired": true,
+    "serviceUrl": null,
+    "backendId": null,
+    "path": "af-apim-des",
     "protocols": [
       "https"
     ],
+    "mcpProperties": null,
+    "a2aProperties": null,
+    "isAgent": false,
+    "agent": null,
+    "jsonRpcProperties": null,
+    "authenticationSettings": {
+      "oAuth2": null,
+      "openid": null,
+      "oAuth2AuthenticationSettings": [],
+      "openidAuthenticationSettings": []
+    },
     "subscriptionKeyParameterNames": {
       "header": "Ocp-Apim-Subscription-Key",
-      "query": "subscription-key"
+      "query": "subscription-key",
+      "bearer": null
     },
-    "subscriptionRequired": true
+    "isCurrent": true,
+    "effectivePath": null
   }
 }

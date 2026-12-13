@@ -4,7 +4,7 @@ info:
   description: ''
   version: '1.0'
 servers:
-  - url: "${API_MANAGEMENT_GATEWAY_BASE_URL}/clone"
+  - url: https://apim-plataforma-des.azure-api.net/clone
 paths:
   /chat/completions:
     post:

@@ -1,0 +1,59 @@
+{
+  "id": "/subscriptions/f4423394-7d6f-41a9-aa0e-46952102a6c6/resourceGroups/rg-apim-des/providers/Microsoft.ApiManagement/service/apim-plataforma-des/apis/6afb9d4f5a408186b1677c1f/operations/chat-completions",
+  "type": "Microsoft.ApiManagement/service/apis/operations",
+  "name": "chat-completions",
+  "properties": {
+    "displayName": "Chat Completions",
+    "method": "POST",
+    "urlTemplate": "/chat/completions",
+    "templateParameters": [],
+    "description": null,
+    "request": {
+      "description": "",
+      "queryParameters": [],
+      "headers": [
+        {
+          "name": "Ocp-Apim-Subscription-Key",
+          "type": "string",
+          "required": true,
+          "values": [],
+          "schemaId": "6b1ef8999251511064844b38",
+          "typeName": "ChatCompletionsPostRequest"
+        }
+      ],
+      "representations": [
+        {
+          "contentType": "application/json",
+          "examples": {
+            "default": {
+              "value": {
+                "model": "google/qwen/qwen3-coder-480b-a35b-instruct-maas",
+                "stream": false,
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "ola"
+                  }
+                ]
+              }
+            }
+          },
+          "schemaId": "6b1ef8999251511064844b38",
+          "typeName": "Schema OpenAI Compatible",
+          "generatedSample": "{\r\n  \"model\": \"google/qwen/qwen3-coder-480b-a35b-instruct-maas\",\r\n  \"stream\": false,\r\n  \"messages\": [\r\n    {\r\n      \"role\": \"user\",\r\n      \"content\": \"ola\"\r\n    }\r\n  ]\r\n}",
+          "sample": "{\r\n  \"model\": \"google/qwen/qwen3-coder-480b-a35b-instruct-maas\",\r\n  \"stream\": false,\r\n  \"messages\": [\r\n    {\r\n      \"role\": \"user\",\r\n      \"content\": \"ola\"\r\n    }\r\n  ]\r\n}"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "statusCode": 200,
+        "description": "",
+        "representations": [],
+        "headers": []
+      }
+    ],
+    "policies": null,
+    "effectivePath": null
+  }
+}
