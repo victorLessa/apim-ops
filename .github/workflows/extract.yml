@@ -1,0 +1,88 @@
+name: Extract APIM
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Ambiente de destino
+        required: true
+        type: choice
+        options:
+          - des
+          - prd
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    concurrency:
+      group: apim-extract-${{ github.event.inputs.environment }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Login Azure por OIDC
+        uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
+        with:
+          client-id: 5572489a-3ccd-446f-ab45-cd5bae2ff409
+          tenant-id: 4092a4d3-b375-42cb-beed-56ac49758f28
+          subscription-id: f4423394-7d6f-41a9-aa0e-46952102a6c6
+
+      - name: Baixar Extractor APIOps v7.0.4
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            https://github.com/Azure/apiops/releases/download/v7.0.4/extractor-linux-x64.zip \
+            --output "$RUNNER_TEMP/extractor-linux-x64.zip"
+          mkdir -p "$RUNNER_TEMP/extractor"
+          unzip -q "$RUNNER_TEMP/extractor-linux-x64.zip" -d "$RUNNER_TEMP/extractor"
+          chmod +x "$RUNNER_TEMP/extractor/extractor"
+
+      - name: Extrair artefatos do APIM
+        env:
+          AZURE_SUBSCRIPTION_ID: f4423394-7d6f-41a9-aa0e-46952102a6c6
+          API_MANAGEMENT_SERVICE_OUTPUT_FOLDER_PATH: ${{ github.workspace }}/apim-artifacts
+          APIM_ENVIRONMENT: ${{ github.event.inputs.environment }}
+        run: |
+          set -euo pipefail
+
+          case "$APIM_ENVIRONMENT" in
+            des)
+              export AZURE_RESOURCE_GROUP_NAME="rg-apim-des"
+              export API_MANAGEMENT_SERVICE_NAME="apim-plataforma-des"
+              ;;
+            prd)
+              export AZURE_RESOURCE_GROUP_NAME="rg-apim-prd"
+              export API_MANAGEMENT_SERVICE_NAME="apim-plataforma-prd"
+              ;;
+            *)
+              echo "::error::Ambiente inválido: $APIM_ENVIRONMENT"
+              exit 1
+              ;;
+          esac
+
+          echo "Extraindo artefatos do APIM $API_MANAGEMENT_SERVICE_NAME"
+          "$RUNNER_TEMP/extractor/extractor"
+
+      - name: Confirmar artefatos extraidos
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add apim-artifacts
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao nos artefatos extraidos."
+            exit 0
+          fi
+
+          git diff --cached --stat
+          git commit -m "chore: extrair artefatos APIM (${{ github.event.inputs.environment }})"
+          git push
