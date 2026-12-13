@@ -3,16 +3,16 @@ apimServiceName: "${API_MANAGEMENT_SERVICE_NAME}"
 backends:
   - name: af-apim-des
     properties:
-      resourceId: "https://management.azure.com/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP_NAME}/providers/Microsoft.Web/sites/${BACKEND_AF_APIM_APP_NAME}"
-      url: "${BACKEND_AF_APIM_URL}"
+      resourceId: "https://management.azure.com/subscriptions/{#[AZURE_SUBSCRIPTION_ID]#}/resourceGroups/{#[AZURE_RESOURCE_GROUP_NAME]#}/providers/Microsoft.Web/sites/{#[BACKEND_AF_APIM_APP_NAME]#}"
+      url: "{#[BACKEND_AF_APIM_URL]#}"
   - name: azure-foundry
     properties:
-      url: "${BACKEND_AZURE_FOUNDRY_URL}"
+      url: "{#[BACKEND_AZURE_FOUNDRY_URL]#}"
   - name: google-openai
     properties:
-      url: "${BACKEND_GOOGLE_OPENAI_URL}"
+      url: "{#[BACKEND_GOOGLE_OPENAI_URL]#}"
 
 loggers:
   - name: af-apim
     properties:
-      resourceId: "/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP_NAME}/providers/microsoft.insights/components/${APPLICATION_INSIGHTS_COMPONENT_NAME}"
+      resourceId: "/subscriptions/{#[AZURE_SUBSCRIPTION_ID]#}/resourceGroups/{#[AZURE_RESOURCE_GROUP_NAME]#}/providers/microsoft.insights/components/{#[APPLICATION_INSIGHTS_COMPONENT_NAME]#}"

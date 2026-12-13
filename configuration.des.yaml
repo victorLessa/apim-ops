@@ -14,4 +14,4 @@ backends:
 loggers:
   - name: af-apim
     properties:
-      resourceId: "/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP_NAME}/providers/microsoft.insights/components/${APPLICATION_INSIGHTS_COMPONENT_NAME}"
+      resourceId: "/subscriptions/{#[AZURE_SUBSCRIPTION_ID]#}/resourceGroups/{#[AZURE_RESOURCE_GROUP_NAME]#}/providers/microsoft.insights/components/{#[APPLICATION_INSIGHTS_COMPONENT_NAME]#}"
