@@ -6,6 +6,6 @@
     "displayName": "FoundryToken",
     "tags": [],
     "secret": true,
-    "value": "*** REDACTED ***"
+    "value": "<YOUR_FOUNDRY_TOKEN>"
   }
 }

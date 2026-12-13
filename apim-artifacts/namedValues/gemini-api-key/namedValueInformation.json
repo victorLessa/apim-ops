@@ -8,6 +8,6 @@
       "GEMINI-API-KEY"
     ],
     "secret": true,
-    "value": "*** REDACTED ***"
+    "value": "<YOUR_GEMINI_API_KEY>"
   }
 }

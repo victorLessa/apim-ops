@@ -10,6 +10,6 @@
       "auto"
     ],
     "secret": true,
-    "value": "*** REDACTED ***"
+    "value": "<YOUR_AF_APIM_DES_KEY>"
   }
 }
