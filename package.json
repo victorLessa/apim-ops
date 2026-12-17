@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "Azure API Management configuration-as-code repository",
+  "scripts": {
+    "smoke-test": "node scripts/smoke-test.mjs",
+    "test": "node --test scripts/smoke-test.test.mjs"
+  },
   "dependencies": {
     "@azure-tools/apiops-cli": "latest"
   }

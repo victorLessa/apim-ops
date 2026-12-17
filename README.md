@@ -42,6 +42,15 @@ O arquivo `.env` local contém somente valores de configuração DES e é ignora
 
 O comando npm `apiops publish` (CLI 1.x) é diferente do executável Publisher v7.0.4 usado no workflow: ele não carrega `.env` nem expande `${VAR}` automaticamente. Para esse CLI, carregue as variáveis no processo, renderize um arquivo de overrides e informe-o com `--overrides`; use apenas as seções `backends` e `loggers` da configuração DES, pois o nome do serviço já é passado por `--service-name`.
 
+## Smoke test pós-deploy
+
+Ao final de cada publicação, o Publisher roda `scripts/smoke-test.mjs`, que chama o gateway do ambiente publicado (`GET /af-apim-des/MinhaHttpFunction`, com retries para aguardar a propagação) e falha o workflow se o status retornado não for o esperado. Também é possível rodar só o teste, sem publicar, em **Actions > Run APIM Smoke Test > Run workflow**.
+
+- Sem configuração extra, o status esperado é **401**: prova que o gateway está no ar, a rota existe e a subscription key está sendo exigida, mas não exercita o backend.
+- Para exercitar o backend, cadastre a secret `SMOKE_TEST_SUBSCRIPTION_KEY` no GitHub Environment (`des`/`prod`) com uma subscription key válida do ambiente; o status esperado passa a ser **200**.
+- Ajustes opcionais via Variables do Environment: `APIM_GATEWAY_URL` (se o gateway não for `https://<serviço>.azure-api.net`), `SMOKE_TEST_PATH` e `SMOKE_TEST_EXPECTED_STATUSES` (ex.: `200,401`).
+- Localmente: `APIM_SERVICE_NAME=<serviço> npm run smoke-test`. Os testes unitários do script rodam com `npm test` e no workflow de CI.
+
 ## Atenção a exclusões
 
 Com `COMMIT_ID`, o Publisher remove do APIM os artefatos excluídos no commit. Revise cuidadosamente exclusões antes da aprovação de PRD. Para excluir uma API, remova sua pasta completa em `apim-artifacts/`: apagar apenas o arquivo de especificação não remove a API, enquanto apagar o arquivo de informações pode removê-la.
